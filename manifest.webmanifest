@@ -1,7 +1,7 @@
 {
   "name": "Crayon Castle",
   "short_name": "Crayon Castle",
-  "description": "Original colouring pages for children, in English and 中文.",
+  "description": "Original colouring pages for children.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
