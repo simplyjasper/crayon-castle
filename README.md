@@ -44,4 +44,4 @@ Open the link in Safari, tap **Share**, then **Add to Home Screen**. It opens fu
 
 ---
 
-© 2026 Jasper Ang. All rights reserved. Colouring pages and icon illustrated with Canva.
+© 2027 Jasper Ang. All rights reserved. Colouring pages and icon illustrated with Canva.
