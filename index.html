@@ -265,6 +265,18 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 @media (prefers-reduced-motion:reduce){.busy svg{animation:none}}
 .err{color:#c0185b;font-weight:700}
 label.lb{font-weight:800;display:block;margin:14px 0 6px}
+.movegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.movecard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px;border-radius:22px;background:var(--bg);border:1px solid var(--line);min-height:150px}
+.movecard i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--pink);color:#fff;margin-bottom:6px}
+.movecard:nth-child(2) i{background:var(--sun);color:var(--ink)}
+.movecard i svg{width:26px;height:26px}
+.movecard b{font-family:var(--disp);font-weight:600;font-size:19px}
+.movecard span{color:var(--soft);font-size:15px;line-height:1.4}
+.movecard:disabled{opacity:.5}
+.mvmsg{min-height:1.5em;margin:14px 0 0!important;font-weight:700;color:var(--ink)!important}
+.mvmsg.err{color:#c0185b!important}
+.shelf.move i{background:#e3f1ff}
+@media (max-width:480px){.movegrid{grid-template-columns:1fr}.movecard{min-height:0}}
 #ja-copyright{position:fixed;right:8px;bottom:6px;z-index:2147483647;font:11px/1.2 system-ui,-apple-system,sans-serif;color:#555;background:rgba(255,255,255,.75);padding:2px 6px;border-radius:6px;pointer-events:none}
 </style>
 </head>
@@ -326,6 +338,7 @@ label.lb{font-weight:800;display:block;margin:14px 0 6px}
  <header class="wrapw hbar">
   <div class="logo" id="toIntro" role="button" tabindex="0" data-i18n-aria="aboutApp"><img src="icons/icon-192.png" alt=""><b data-i18n-html="logoHTML"></b></div>
   <div class="acts">
+   <button class="btn" id="mvBtn" data-i18n-title="moveShelf" data-i18n-aria="moveShelf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="14" rx="2"/><rect x="14" y="3" width="8" height="12" rx="2"/><path d="M11 12h5M14 10l2 2-2 2"/></svg><span class="lbl" data-i18n="moveShort"></span></button>
    <button class="btn sun" id="upBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="lbl" data-i18n="upload"></span></button>
    <button class="btn main" id="aiBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span class="lbl" data-i18n="askClaude"></span></button>
   </div>
@@ -402,6 +415,18 @@ label.lb{font-weight:800;display:block;margin:14px 0 6px}
  <div class="row" id="aiRow"></div>
 </div></div>
 
+<div class="modal" id="moveDlg" hidden><div class="box">
+ <h2 data-i18n="moveTitle"></h2>
+ <p data-i18n="moveLead"></p>
+ <div class="movegrid">
+  <button class="movecard" id="mvSave"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><b data-i18n="mvSave"></b><span data-i18n="mvSaveD"></span></button>
+  <button class="movecard" id="mvOpen"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg></i><b data-i18n="mvOpen"></b><span data-i18n="mvOpenD"></span></button>
+ </div>
+ <p class="mvmsg" id="mvMsg" aria-live="polite"></p>
+ <input type="file" id="mvFile" accept=".json,application/json" hidden>
+ <div class="row"><button class="btn" data-close data-i18n="close"></button></div>
+</div></div>
+
 <div class="modal" id="askDlg" hidden><div class="box">
  <h2 id="askT"></h2><p id="askP"></p>
  <div class="row"><button class="btn" id="askNo" data-i18n="no"></button><button class="btn main" id="askYes" data-i18n="yes"></button></div>
@@ -467,7 +492,7 @@ const STR = {
   appName: 'Crayon Castle', logoHTML: '<span>Crayon</span> Castle', docTitle: 'Crayon Castle · Colouring for little artists',
   heroTitle: 'A magical colouring castle for <em>little artists</em>',
   heroLead: () => `${PAGES.length} original colouring pages in five colouring books, three levels for every age, and real art tools that make every picture sparkle.`,
-  startShort: 'Start colouring', startBig: 'Start colouring', seeInside: 'See what’s inside', version: 'Version 2.1 · December 2026',
+  startShort: 'Start colouring', startBig: 'Start colouring', seeInside: 'See what’s inside', version: 'Version 2.2 · December 2026',
   fine1: 'iPad, iPhone and computer', fine2: 'Apple Pencil ready', fine3: 'Saves by itself',
   tagBefore: 'Line art', tagAfter: 'Coloured in Crayon Castle',
   booksTitle: 'Five colouring books', booksLead: 'Every book has easy, medium and hard pages, so children can grow with it.',
@@ -481,7 +506,7 @@ const STR = {
   p2: 'Saves by itself', p2d: 'Every stroke is kept. “Keep colouring” brings back started pictures.',
   p3: 'Your own pictures', p3d: 'Turn a child’s drawing or a photo into a colouring page.',
   p4: 'Pencil mode', p4d: 'With Apple Pencil, little hands can rest on the screen.',
-  p5: 'Undo anything', p5d: 'Undo and redo mean mistakes are never a worry.',
+  p5: 'Move to another device', p5d: 'Save a backup file and open it on another iPad, phone or computer.',
   p6: 'Private', p6d: 'Pictures are saved just for you and never shared.',
   endTitle: 'Ready to colour?', footNote: 'Colouring pages illustrated with Canva.',
   aboutApp: 'About Crayon Castle',
@@ -515,6 +540,16 @@ const STR = {
   close: 'Close', drawIt: 'Draw it!', stop: 'Stop', colourIt: 'Colour it!', aiBusy: 'Claude is getting the crayons ready…', aiHardSlow: 'Hard pictures take a little longer.',
   aiLines: n => `Claude is drawing… ${n} lines so far`, aiRest: 'Claude needs a little rest. Try again in a minute.', aiOff: 'Claude drawing is not switched on here.', aiBad: 'That drawing did not work out. Try again or pick another idea.',
   aiAlt: 'Claude’s drawing', no: 'No', yes: 'Yes',
+  moveShelf: 'Move to another device', moveShort: 'Move',
+  moveTitle: 'Move your colouring', moveLead: 'Save a backup file of everything you’ve coloured, then open that file in Crayon Castle on another device to carry on there.',
+  mvSave: 'Save backup file', mvSaveD: 'Keeps every picture you’ve started, your uploads and Claude’s drawings.',
+  mvOpen: 'Open backup file', mvOpenD: 'Choose a backup file you saved on another device.',
+  mvWorking: 'Packing up your colouring…', mvReading: 'Opening your backup…',
+  mvSaved: n => n ? `Backup saved with ${n} ${n === 1 ? 'picture' : 'pictures'}. Find it in your Downloads or Files, then open it on the other device.` : 'There’s nothing coloured yet, so the backup is empty.',
+  mvNotSaved: 'The backup file couldn’t be saved. Try again.',
+  mvBad: 'That isn’t a Crayon Castle backup file.',
+  mvDone: (a, b) => (a + b) ? `Done! Added ${[a ? `${a} coloured ${a === 1 ? 'picture' : 'pictures'}` : '', b ? `${b} ${b === 1 ? 'picture' : 'pictures'} of your own` : ''].filter(Boolean).join(' and ')}.` : 'Everything in this backup is already here.',
+  mvKept: n => n ? ` ${n} ${n === 1 ? 'picture was' : 'pictures were'} left as ${n === 1 ? 'it is' : 'they are'}, because this device already has newer colouring.` : '',
   lvEasy: 'Easy', lvMedium: 'Medium', lvHard: 'Hard', lvEasyD: 'Big shapes', lvMediumD: 'More to colour', lvHardD: 'Lots of tiny details',
   cat_unicorns: 'Unicorns', cat_princesses: 'Princesses', cat_desserts: 'Desserts & sweets', cat_space: 'Stars & space', cat_animals: 'Animals',
   cat_progress: 'Keep colouring', cat_claude: 'Made by Claude', cat_uploads: 'My uploads',
@@ -606,6 +641,7 @@ const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const STAR = on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z" fill="${on ? '#ffcf3f' : '#efe7fa'}" stroke="${on ? '#2e1a47' : '#ddd0f0'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const stars = n => [1, 2, 3].map(i => STAR(i <= n)).join('');
+const MOVEIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="14" rx="2"/><rect x="14" y="3" width="8" height="12" rx="2"/><path d="M11 12h5M14 10l2 2-2 2"/></svg>';
 const SHELFIC = {
   progress: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>',
   claude: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
@@ -628,7 +664,7 @@ function renderHome() {
     }).join('') + '</div><div class="shelves">' + SHELVES.filter(([k]) => k !== 'claude' || sample || custom.some(c => c.cat === 'claude')).map(([k, c]) => {
       const cnt = k === 'progress' ? startedItems().length : custom.filter(x => x.cat === k).length;
       return `<button class="shelf" data-go="${k}" style="--c:${c}"><i>${SHELFIC[k]}</i><span>${esc(catName(k))}</span>${cnt ? `<b>${cnt}</b>` : ''}</button>`;
-    }).join('') + '</div>';
+    }).join('') + `<button class="shelf move" data-act="move"><i>${MOVEIC}</i><span>${esc(t('moveShelf'))}</span></button></div>`;
   } else if (hasLevels(cat) && !lvl) {
     h = `<div class="crumbs"><button data-go="">${BACK}${esc(t('allBooks'))}</button></div><h2 class="hh">${esc(t('howTricky', catName(cat)))}</h2><p class="hs">${esc(t('howTrickySub'))}</p><div class="levels">` + LEVELS.map(([k, s]) => {
       const its = itemsFor(cat, k), tp = its[0];
@@ -654,7 +690,7 @@ function renderHome() {
 $('#homeBody').addEventListener('click', e => {
   const del = e.target.closest('[data-del]');
   if (del) { e.stopPropagation(); const it = findItem(del.dataset.del); ask(t('removeQ'), t('removeP', nameOf(it)), async () => { await cloudDelete(it); await dbDel('custom', it.id); await dbDel('art', it.id); custom = custom.filter(c => c.id !== it.id); art.delete(it.id); renderHome(); }); return; }
-  const a = e.target.closest('[data-act]'); if (a) { a.dataset.act === 'ai' ? openAI() : $('#file').click(); return; }
+  const a = e.target.closest('[data-act]'); if (a) { a.dataset.act === 'ai' ? openAI() : a.dataset.act === 'move' ? openMove() : $('#file').click(); return; }
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
   const l = e.target.closest('[data-lvl]'); if (l) { go(view.cat, l.dataset.lvl); return; }
   const c = e.target.closest('.card[data-id]'); if (c) openStudio(findItem(c.dataset.id));
@@ -1374,6 +1410,7 @@ wrapEl.addEventListener('touchmove', e => { if (!e.target.closest('.zbar')) e.pr
 // ---------- upload ----------
 let upSrc = null, upKind = 'drawing', upOut = null;
 $('#upBtn').onclick = () => $('#file').click();
+$('#mvBtn').onclick = () => openMove();
 $('#file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
@@ -1524,6 +1561,89 @@ ${LEVELRULES}
 }
 
 // ---------- start ----------
+// ---------- move colouring to another device: a backup file ----------
+// The file is JSON: { app: 'crayon-castle', format: 1, pictures: [...your own pictures], colouring: [...each started picture's colours] }.
+const BACKUP_APP = 'crayon-castle';
+const okId = v => typeof v === 'string' && /^[A-Za-z0-9_.-]{1,80}$/.test(v);
+const okThumb = v => typeof v === 'string' && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(v) && v.length < 600000;
+function openMove() { $('#mvMsg').textContent = ''; $('#mvMsg').classList.remove('err'); show('#moveDlg', true); }
+function mvSay(msg, bad) { $('#mvMsg').textContent = msg; $('#mvMsg').classList.toggle('err', !!bad); }
+async function exportBackup() {
+  $('#mvSave').disabled = $('#mvOpen').disabled = true; mvSay(t('mvWorking'));
+  try {
+    if (dirty) await save();
+    const localArt = new Map((await dbAll('art')).map(a => [a.id, a]));
+    const localPics = new Map((await dbAll('custom')).map(c => [c.id, c]));
+    const colouring = [], pictures = [];
+    for (const [id, a] of art) {
+      const loc = localArt.get(id); let blob = null, updated = a.updated || 0;
+      if (loc && (loc.paintBuf || loc.paintURL) && (loc.updated || 0) >= (a.cloud && a.cloud.updated || 0)) { blob = loc.paintBuf ? new Blob([loc.paintBuf], { type: 'image/png' }) : await (await fetch(loc.paintURL)).blob(); updated = loc.updated || updated; }
+      else if (a.cloud) { try { blob = await loadFile('p-' + id, a.cloud, 'pv', 'pn', 'paint'); updated = a.cloud.updated || updated; } catch (e) {} }
+      if (blob && findItem(id)) colouring.push({ id, updated, thumb: a.thumb, paint: await blobToB64(blob) });
+    }
+    for (const c of custom) {
+      const rec = { id: c.id, cat: c.cat, lvl: c.lvl || null, name: c.name, kind: c.kind, thumb: c.thumb, created: c.created || 0 };
+      if (c.kind === 'svg') rec.svg = c.svg;
+      else {
+        const loc = localPics.get(c.id); let blob = null;
+        if (loc && loc.buf) blob = new Blob([loc.buf], { type: 'image/png' });
+        else if (c.buf) blob = new Blob([c.buf], { type: 'image/png' });
+        else { try { blob = await loadFile('s-' + c.id, c, 'sv', 'sn', 'asset'); } catch (e) {} }
+        if (!blob) continue;
+        rec.image = await blobToB64(blob);
+      }
+      pictures.push(rec);
+    }
+    const data = JSON.stringify({ app: BACKUP_APP, format: 1, exported: new Date().toISOString(), pictures, colouring });
+    const file = new Blob([data], { type: 'application/json' });
+    const fname = 'crayon-castle-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    if (downloads) await downloads.save({ filename: fname, data: file });
+    else { const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000); }
+    mvSay(t('mvSaved', colouring.length + pictures.length));
+  } catch (e) { mvSay(t('mvNotSaved'), true); }
+  $('#mvSave').disabled = $('#mvOpen').disabled = false;
+}
+async function importBackup(f) {
+  $('#mvSave').disabled = $('#mvOpen').disabled = true; mvSay(t('mvReading'));
+  try {
+    let d; try { d = JSON.parse(await f.text()); } catch (e) { d = null; }
+    if (!d || d.app !== BACKUP_APP || !Array.isArray(d.colouring) || !Array.isArray(d.pictures)) { mvSay(t('mvBad'), true); return; }
+    let addedPics = 0, addedArt = 0, kept = 0;
+    for (const p of d.pictures.slice(0, 500)) {
+      if (!p || !okId(p.id) || findItem(p.id)) continue;
+      const it = { id: p.id, cat: p.cat === 'claude' ? 'claude' : 'uploads', lvl: LVL[p.lvl] ? p.lvl : undefined, name: String(p.name || t('myPicture')).slice(0, 40), created: Number(p.created) || Date.now(), thumb: okThumb(p.thumb) ? p.thumb : undefined };
+      let blob = null;
+      if (p.kind === 'svg' && typeof p.svg === 'string') { const clean = cleanSVG(p.svg); if (!clean) continue; it.kind = 'svg'; it.svg = clean; }
+      else if (typeof p.image === 'string') { try { blob = b64ToBlob(p.image); await loadImg(blob); } catch (e) { continue; } it.kind = 'png'; it.buf = await toBytes(blob); }
+      else continue;
+      if (!it.thumb) it.thumb = it.kind === 'svg' ? svgURL(it.svg) : await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+      try { await dbPut('custom', it); } catch (e) {}
+      custom.push({ ...it, custom: true }); addedPics++;
+      if (cloud) cloudSavePic(custom[custom.length - 1], blob || undefined);
+    }
+    custom.sort((a, b) => b.created - a.created);
+    for (const c of d.colouring.slice(0, 2000)) {
+      if (!c || !okId(c.id) || !findItem(c.id) || typeof c.paint !== 'string') continue;
+      const updated = Number(c.updated) || Date.now(), have = art.get(c.id);
+      if (have && (have.updated || 0) >= updated) { kept++; continue; }
+      let blob; try { blob = b64ToBlob(c.paint); await loadImg(blob); } catch (e) { continue; }
+      const thumb = okThumb(c.thumb) ? c.thumb : thumbOf(findItem(c.id));
+      const rec = { id: c.id, thumb, updated, paintBuf: await toBytes(blob) };
+      try { await dbPut('art', rec); } catch (e) {}
+      art.set(c.id, { id: c.id, thumb, updated, cloud: have && have.cloud });
+      if (cloud) queueCloud(c.id, blob, thumb, updated);
+      addedArt++;
+    }
+    if (cloud) flushCloud();
+    renderHome();
+    mvSay(addedArt + addedPics ? t('mvDone', addedArt, addedPics) + t('mvKept', kept) : t('mvDone', 0, 0));
+  } catch (e) { mvSay(t('mvBad'), true); }
+  finally { $('#mvSave').disabled = $('#mvOpen').disabled = false; $('#mvFile').value = ''; }
+}
+$('#mvSave').onclick = exportBackup;
+$('#mvOpen').onclick = () => $('#mvFile').click();
+$('#mvFile').onchange = e => { const f = e.target.files && e.target.files[0]; if (f) importBackup(f); };
+
 applyStatic(); renderIntro(); renderHome(); renderTools(); renderPal(); renderOpts(); renderIdeas(); setMode(mode); setInput(input); $('#hint').classList.remove('on');
 showIntro(location.hash !== '#library');
 idb(); loadSaved().then(initCloud, initCloud);
