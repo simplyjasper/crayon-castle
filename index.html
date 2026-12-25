@@ -207,6 +207,24 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .tabs i b{position:absolute;top:-6px;right:-14px;min-width:22px;height:22px;border-radius:999px;background:var(--pink);color:#fff;font:800 12px/22px var(--body);padding:0 6px;box-shadow:0 0 0 2px var(--paper)}
 .tabs button[aria-current=true]{background:var(--ink);color:#fff}.tabs button[aria-current=true] i b{background:var(--sun);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 .tabs button:active{transform:scale(.96)}
+.phead .tidy{margin-left:auto;min-height:44px;padding:0 20px;border-radius:999px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh1);font-weight:800;font-size:15px;color:var(--soft)}
+.phead .tidy.on{background:var(--ink);color:#fff;border-color:transparent}
+.tidyhint{margin:-2px 0 16px;padding:12px 16px;border-radius:16px;background:#fff8dc;color:var(--ink);font-weight:700;font-size:15px}
+.kchero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;align-items:center;width:100%;text-align:left;padding:16px;margin-bottom:28px;border-radius:30px;background:linear-gradient(135deg,#fff 0%,#fff5fa 100%);border:1px solid var(--line);box-shadow:var(--sh2);transition:transform .15s}
+.kchero img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:20px;background:#fff;border:1px solid #f1ebf9}
+.kchero .ht{display:grid;gap:6px;justify-items:start}
+.kchero small{font-weight:800;font-size:14px;color:var(--pink);text-transform:uppercase;letter-spacing:.06em}
+.kchero b{font-family:var(--disp);font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.1}
+.kchero .sub{color:var(--soft);font-weight:700;font-size:16px}
+.kchero .btn{margin-top:12px;min-height:56px;padding:0 28px;font-size:18px}.kchero .btn svg{width:24px;height:24px}
+.kchero:active{transform:scale(.98)}
+.alsoh{margin:0 0 14px;font-size:22px}
+.card.kc .nm{margin-top:9px}
+.card .sub{display:block;margin:2px 4px 0;font-size:13px;font-weight:700;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.kc .x{animation:wig .35s ease-in-out infinite alternate;background:var(--pink);color:#fff}
+@keyframes wig{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@media (max-width:600px){.kchero{grid-template-columns:118px minmax(0,1fr);gap:14px;padding:12px;border-radius:26px;margin-bottom:22px}.kchero .ht{gap:2px}.kchero small{font-size:11.5px}.kchero b{font-size:22px}.kchero .sub{font-size:14px}.kchero .btn{margin-top:8px;min-height:48px;padding:0 18px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){.card.kc .x{animation:none}}
 body:has(#home:not([hidden])) #ja-copyright{bottom:calc(96px + env(safe-area-inset-bottom))!important}
 @media (max-width:760px){
  .lib{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -391,7 +409,7 @@ label.lb{font-weight:800;display:block;margin:14px 0 6px}
  <header class="wrapw hbar">
   <div class="logo" id="toIntro" role="button" tabindex="0" data-i18n-aria="aboutApp"><img src="icons/icon-192.png" alt=""><b data-i18n-html="logoHTML"></b></div>
   <div class="acts">
-   <button class="btn" id="mvBtn" data-i18n-title="moveShelf" data-i18n-aria="moveShelf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="14" rx="2"/><rect x="14" y="3" width="8" height="12" rx="2"/><path d="M11 12h5M14 10l2 2-2 2"/></svg><span class="lbl" data-i18n="moveShort"></span></button>
+   <button class="btn" id="mvBtn" data-i18n-title="moveShelf" data-i18n-aria="moveShelf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 002 2h10a2 2 0 002-2V9"/><path d="M12 12v5M9.5 14.5L12 17l2.5-2.5"/></svg><span class="lbl" data-i18n="moveShort"></span></button>
   </div>
  </header>
  <div hidden><button id="upBtn"></button><button id="aiBtn"></button></div>
@@ -545,7 +563,7 @@ const STR = {
   appName: 'Crayon Castle', logoHTML: '<span>Crayon</span> Castle', docTitle: 'Crayon Castle · Colouring for little artists',
   heroTitle: 'A magical colouring castle for <em>little artists</em>',
   heroLead: () => `${PAGES.length} original colouring pages in five colouring books, three levels for every age, and real art tools that make every picture sparkle.`,
-  startShort: 'Start colouring', startBig: 'Start colouring', seeInside: 'See what’s inside', version: 'Version 3.0 · December 2026',
+  startShort: 'Start colouring', startBig: 'Start colouring', seeInside: 'See what’s inside', version: 'Version 3.1 · December 2026',
   fine1: 'iPad, iPhone and computer', fine2: 'Apple Pencil ready', fine3: 'Saves by itself',
   tagBefore: 'Line art', tagAfter: 'Coloured in Crayon Castle',
   booksTitle: 'Five colouring books', booksLead: 'Every book has easy, medium and hard pages, so children can grow with it.',
@@ -559,7 +577,7 @@ const STR = {
   p2: 'Saves by itself', p2d: 'Every stroke is kept. “Keep colouring” brings back started pictures.',
   p3: 'Your own pictures', p3d: 'Turn a child’s drawing or a photo into a colouring page.',
   p4: 'Pencil mode', p4d: 'With Apple Pencil, little hands can rest on the screen.',
-  p5: 'Move to another device', p5d: 'Save a backup file and open it on another iPad, phone or computer.',
+  p5: 'Backup', p5d: 'Save a backup file and open it on another iPad, phone or computer.',
   p6: 'Private', p6d: 'Pictures are saved just for you and never shared.',
   endTitle: 'Ready to colour?', footNote: 'Colouring pages illustrated with Canva.',
   aboutApp: 'About Crayon Castle',
@@ -594,8 +612,8 @@ const STR = {
   close: 'Close', drawIt: 'Draw it!', stop: 'Stop', colourIt: 'Colour it!', aiBusy: 'Claude is getting the crayons ready…', aiHardSlow: 'Hard pictures take a little longer.',
   aiLines: n => `Claude is drawing… ${n} lines so far`, aiRest: 'Claude needs a little rest. Try again in a minute.', aiOff: 'Claude drawing is not switched on here.', aiBad: 'That drawing did not work out. Try again or pick another idea.',
   aiAlt: 'Claude’s drawing', no: 'No', yes: 'Yes',
-  moveShelf: 'Move to another device', moveShort: 'Move',
-  moveTitle: 'Move your colouring', moveLead: 'Save a backup file of everything you’ve coloured, then open that file in Crayon Castle on another device to carry on there.',
+  moveShelf: 'Back up or restore your colouring', moveShort: 'Backup',
+  moveTitle: 'Backup', moveLead: 'Save a backup file of everything you’ve coloured, then open that file in Crayon Castle on another device to carry on there.',
   mvSave: 'Save backup file', mvSaveD: 'Keeps every picture you’ve started, your uploads and Claude’s drawings.',
   mvOpen: 'Open backup file', mvOpenD: 'Choose a backup file you saved on another device.',
   mvWorking: 'Packing up your colouring…', mvReading: 'Opening your backup…',
@@ -607,7 +625,9 @@ const STR = {
   lvEasy: 'Easy', lvMedium: 'Medium', lvHard: 'Hard', lvEasyD: 'Big shapes', lvMediumD: 'More to colour', lvHardD: 'Lots of tiny details',
   cat_unicorns: 'Unicorns', cat_princesses: 'Princesses', cat_desserts: 'Desserts & sweets', cat_space: 'Stars & space', cat_animals: 'Animals',
   tab_books: 'Books', tab_progress: 'Keep colouring', tab_mine: 'My pictures', tabsAria: 'Sections', booksAria: 'Colouring books',
-  lvAll: 'All', seeBook: 'See all', progressHint: 'Tap a picture to keep going. Tap ✕ to take it out.', mineAll: 'Everything',
+  lvAll: 'All', seeBook: 'See all', carryOn: 'Pick up where you left off', carryBtn: 'Keep colouring', alsoStarted: 'Also started',
+  tidy: 'Tidy up', tidyDone: 'Done', tidyHint: 'Tap ✕ on a picture to take it out of Keep colouring. Tap Done when you’ve finished.',
+  today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', mineAll: 'Everything',
   uploadD: 'Turn a photo or drawing into a page', askClaudeD: 'Say an idea and Claude draws it', emptyMine: 'Your own pictures will live here.',
   cat_progress: 'Keep colouring', cat_claude: 'Made by Claude', cat_uploads: 'My uploads',
   t_fill: 'Fill', t_marker: 'Marker', t_crayon: 'Crayon', t_paint: 'Paint', t_glitter: 'Glitter', t_rainbow: 'Rainbow', t_spray: 'Spray', t_stamp: 'Stamps', t_eraser: 'Eraser', t_hand: 'Move',
@@ -685,7 +705,7 @@ const lvName = l => t('lv' + l[0].toUpperCase() + l.slice(1));
 const TABS = ['books', 'progress', 'mine'], MINE = ['all', 'uploads', 'claude'];
 let view = { tab: 'books', cat: null, lvl: null, mine: 'all' };
 try { const v = JSON.parse(LS.get('view2', '{}')) || {}; if (TABS.includes(v.tab)) view.tab = v.tab; if (CATSET.has(v.cat)) view.cat = v.cat; if (LVL[v.lvl]) view.lvl = v.lvl; if (MINE.includes(v.mine)) view.mine = v.mine; } catch (e) {}
-let custom = [], art = new Map(), sample = null, downloads = null;
+let custom = [], art = new Map(), sample = null, downloads = null, tidy = false;
 const lvlOf = it => LVL[it.lvl] ? it.lvl : 'easy';
 const allItems = () => [...PAGES, ...custom];
 const findItem = id => PAGES.find(p => p.id === id) || custom.find(c => c.id === id);
@@ -710,11 +730,17 @@ function setView(patch, keepScroll) {
   view = { ...view, ...patch };
   LS.set('view2', JSON.stringify(view)); renderHome(); if (!keepScroll) window.scrollTo(0, 0);
 }
+const whereOf = i => catName(i.cat);
+function whenOf(ms) {
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0); const days = Math.floor((d0 - ms) / 864e5) + 1;
+  return ms >= d0 ? t('today') : days <= 1 ? t('yesterday') : t('daysAgo', days);
+}
 function cardHTML(i) {
   const n = nameOf(i), lv = i.cat === 'claude' && LVL[i.lvl] ? `<span class="lvs" aria-label="${esc(lvName(i.lvl))}">${stars(LVL[i.lvl][1])}</span>` : '';
-  const x = view.tab === 'progress' ? `<span class="x" role="button" aria-label="${esc(t('unstartAria', n))}" data-unstart="${esc(i.id)}">${X}</span>`
+  const x = view.tab === 'progress' && tidy ? `<span class="x" role="button" aria-label="${esc(t('unstartAria', n))}" data-unstart="${esc(i.id)}">${X}</span>`
     : view.tab === 'mine' && i.custom ? `<span class="x" role="button" aria-label="${esc(t('removeAria', n))}" data-del="${esc(i.id)}">${X}</span>` : '';
-  return `<button class="card" data-id="${esc(i.id)}"><img src="${esc(thumbOf(i))}" alt="" loading="lazy">${art.has(i.id) && view.tab !== 'progress' ? `<span class="tag">${esc(t('started'))}</span>` : ''}<span class="nm">${esc(n)}</span>${lv}${x}</button>`;
+  const sub = view.tab === 'progress' ? `<span class="sub">${esc(whereOf(i))} · ${esc(whenOf(art.get(i.id).updated))}</span>` : '';
+  return `<button class="card${view.tab === 'progress' ? ' kc' : ''}" data-id="${esc(i.id)}"><img src="${esc(thumbOf(i))}" alt="" loading="lazy">${art.has(i.id) && view.tab !== 'progress' ? `<span class="tag">${esc(t('started'))}</span>` : ''}<span class="nm">${esc(n)}</span>${sub}${lv}${x}</button>`;
 }
 const sideBtn = (attr, on, ic, label, cnt, col) => `<button class="sb" ${attr} aria-pressed="${on}" style="--c:${col}"><i>${ic}</i><span>${esc(label)}</span>${cnt != null ? `<small>${cnt}</small>` : ''}</button>`;
 function renderTabs() {
@@ -739,10 +765,14 @@ function renderHome() {
       h += `<section class="grid">${its.map(cardHTML).join('')}</section>`;
     }
   } else if (tab === 'progress') {
-    const its = startedItems();
-    h = `<div class="phead"><h2>${esc(t('cat_progress'))}</h2><span class="cnt">${esc(t('pictures', its.length))}</span></div>`;
-    h += its.length ? `<p class="hs">${esc(t('progressHint'))}</p><section class="grid">${its.map(cardHTML).join('')}</section>`
-      : `<div class="empty">${SHELFIC.progress}<div>${esc(t('emptyProgress'))}</div><button class="btn main" data-tab="books">${esc(t('choosePic'))}</button></div>`;
+    const its = startedItems(); if (!its.length) tidy = false;
+    h = `<div class="phead"><h2>${esc(t('cat_progress'))}</h2><span class="cnt">${esc(t('pictures', its.length))}</span>${its.length ? `<button class="tidy${tidy ? ' on' : ''}" data-tidy>${esc(tidy ? t('tidyDone') : t('tidy'))}</button>` : ''}</div>`;
+    if (tidy) h += `<p class="tidyhint">${esc(t('tidyHint'))}</p><section class="grid">${its.map(cardHTML).join('')}</section>`;
+    else if (its.length) {
+      const [top, ...rest] = its, n = nameOf(top);
+      h += `<button class="kchero" data-id="${esc(top.id)}"><img src="${esc(thumbOf(top))}" alt=""><span class="ht"><small>${esc(t('carryOn'))}</small><b>${esc(n)}</b><span class="sub">${esc(whereOf(top))} · ${esc(whenOf(art.get(top.id).updated))}</span><span class="btn main">${SHELFIC.progress}${esc(t('carryBtn'))}</span></span></button>`;
+      if (rest.length) h += `<h3 class="alsoh">${esc(t('alsoStarted'))}</h3><section class="grid">${rest.map(cardHTML).join('')}</section>`;
+    } else h += `<div class="empty">${SHELFIC.progress}<div>${esc(t('emptyProgress'))}</div><button class="btn main" data-tab="books">${esc(t('choosePic'))}</button></div>`;
   } else {
     const m = view.mine === 'claude' && !showClaude() ? 'all' : view.mine;
     side = sideBtn('data-mine="all"', m === 'all', SHELFIC.all, t('mineAll'), custom.length, '#fff0b8') + sideBtn('data-mine="uploads"', m === 'uploads', SHELFIC.uploads, t('cat_uploads'), mineItems('uploads').length, '#dcf5ec')
@@ -761,7 +791,9 @@ $('#home').addEventListener('click', e => {
   const del = e.target.closest('[data-del]');
   if (del) { e.stopPropagation(); const it = findItem(del.dataset.del); ask(t('removeQ'), t('removeP', nameOf(it)), async () => { await cloudDelete(it); await dbDel('custom', it.id); await dbDel('art', it.id); custom = custom.filter(c => c.id !== it.id); art.delete(it.id); renderHome(); }); return; }
   const a = e.target.closest('[data-act]'); if (a) { a.dataset.act === 'ai' ? openAI() : a.dataset.act === 'move' ? openMove() : $('#file').click(); return; }
-  const tb = e.target.closest('[data-tab]'); if (tb) { setView({ tab: tb.dataset.tab }); return; }
+  if (e.target.closest('[data-tidy]')) { tidy = !tidy; renderHome(); return; }
+  const tb = e.target.closest('[data-tab]'); if (tb) { tidy = false; setView({ tab: tb.dataset.tab }); return; }
+  const hero = e.target.closest(".kchero[data-id]"); if (hero) { openStudio(findItem(hero.dataset.id)); return; }
   const c1 = e.target.closest('[data-cat]'); if (c1) { setView({ cat: c1.dataset.cat || null }); return; }
   const l = e.target.closest('[data-lv]'); if (l) { setView({ lvl: l.dataset.lv || null }, true); return; }
   const m = e.target.closest('[data-mine]'); if (m) { setView({ mine: m.dataset.mine }); return; }
