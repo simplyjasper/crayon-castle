@@ -168,6 +168,59 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .card .x{position:absolute;top:4px;right:4px;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #2e1a4733;display:grid;place-items:center}
 .card .x svg{width:18px;height:18px}
 .card.new{display:grid;place-items:center;align-content:center;gap:8px;min-height:180px;border-style:dashed;border-width:2px;border-color:var(--line2);color:var(--pink);box-shadow:none;background:#ffffff99}
+/* ===== library, ClassNest style: tabs along the bottom, books down the side, one grid ===== */
+#home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.hbar{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:calc(10px + env(safe-area-inset-top))!important;padding-bottom:10px!important}
+.hbar .logo img{width:44px;height:44px}
+.lib{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;margin-top:6px}
+.lib.noside{grid-template-columns:minmax(0,1fr)}.lib.noside .side{display:none}
+.side{position:sticky;top:84px;display:grid;gap:8px;max-height:calc(100vh - 200px);overflow:auto;padding:4px}
+.sb{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 14px 8px 8px;border-radius:20px;background:var(--paper);border:2px solid transparent;box-shadow:var(--sh1);text-align:left;font-family:var(--disp);font-weight:600;font-size:18px;line-height:1.15;transition:transform .12s,border-color .12s}
+.sb i{width:48px;height:48px;border-radius:15px;background:var(--c);display:grid;place-items:center;flex:none;overflow:hidden}
+.sb i img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}.sb i svg{width:26px;height:26px}
+.sb span{flex:1;min-width:0}
+.sb small{min-width:30px;height:28px;border-radius:999px;background:var(--bg);display:grid;place-items:center;padding:0 8px;font:800 14px var(--body);color:var(--soft)}
+.sb[aria-pressed=true]{border-color:var(--pink);background:#fff5fa}.sb[aria-pressed=true] small{background:var(--pink);color:#fff}
+.sb:active{transform:scale(.97)}
+.phead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 12px}.phead h2{margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.1}
+.phead .cnt{color:var(--soft);font-weight:700;font-size:16px}
+.pane .hs{margin:-4px 0 16px}
+.lvtabs{display:flex;flex-wrap:nowrap;width:max-content;max-width:100%;overflow-x:auto;gap:4px;margin:0 0 20px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--sh1);scrollbar-width:none}
+.lvtabs button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:800;font-size:16px;color:var(--soft)}
+.lvtabs .st{display:inline-flex}.lvtabs .st svg{width:15px;height:15px}
+.lvtabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bsec{display:flex;align-items:center;gap:12px;margin:8px 0 12px}.bsec h3{margin:0;font-size:24px}
+.bsec .more{margin-left:auto;min-height:44px;padding:0 18px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-weight:800;font-size:15px;color:var(--pink);box-shadow:var(--sh1)}
+.pane .grid{margin-bottom:26px}
+.card .lvs{position:absolute;top:18px;right:18px;display:flex;background:#fffd;border-radius:999px;padding:3px 6px}.card .lvs svg{width:14px;height:14px}
+.acts2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-bottom:22px}.acts2:empty{display:none}
+.act{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;padding:16px 18px;border-radius:24px;min-height:92px}
+.act i{grid-row:1/3;width:56px;height:56px;border-radius:18px;background:#fff9;display:grid;place-items:center}.act i svg{width:30px;height:30px}
+.act b{font-family:var(--disp);font-weight:600;font-size:21px;line-height:1.15}.act span{font-size:15px;font-weight:600;opacity:.85}
+.act.sun{background:var(--sun);box-shadow:0 5px 0 var(--sunD)}.act.pink{background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--pinkD)}.act.pink i{background:#ffffff33}
+.act:active{transform:translateY(3px);box-shadow:none}
+.empty{display:grid;justify-items:center;gap:14px;text-align:center;padding:40px 16px;color:var(--soft);font-weight:700;font-size:18px}.empty>svg{width:64px;height:64px;color:var(--lilac)}.empty.small{padding:20px 16px}
+.pane .note{margin:4px 0 0}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;display:flex;gap:6px;padding:7px;background:var(--paper);border:1px solid var(--line);border-radius:30px;box-shadow:var(--sh2);width:min(560px,calc(100% - 24px))}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;border-radius:23px;font-weight:800;font-size:14px;color:var(--soft);line-height:1.1;padding:0 4px;text-align:center}
+.tabs i{position:relative;display:grid;place-items:center}.tabs svg{width:30px;height:30px}
+.tabs i b{position:absolute;top:-6px;right:-14px;min-width:22px;height:22px;border-radius:999px;background:var(--pink);color:#fff;font:800 12px/22px var(--body);padding:0 6px;box-shadow:0 0 0 2px var(--paper)}
+.tabs button[aria-current=true]{background:var(--ink);color:#fff}.tabs button[aria-current=true] i b{background:var(--sun);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.tabs button:active{transform:scale(.96)}
+body:has(#home:not([hidden])) #ja-copyright{bottom:calc(96px + env(safe-area-inset-bottom))!important}
+@media (max-width:760px){
+ .lib{grid-template-columns:minmax(0,1fr);gap:8px}
+ .side{position:static;display:flex;overflow-x:auto;max-height:none;gap:8px;padding:4px 2px 10px;margin:0 -4px;scrollbar-width:none}
+ .side::-webkit-scrollbar,.lvtabs::-webkit-scrollbar{display:none}
+ .sb{flex:none;width:auto;min-height:54px;padding:6px 14px 6px 6px;font-size:16px;gap:9px;border-radius:18px}.sb i{width:42px;height:42px;border-radius:13px}.sb small{display:none}
+ .lvtabs button{min-height:44px;padding:0 15px;font-size:15px}
+ .bsec h3{font-size:21px}
+ .lvtabs{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:24px}
+ .lvtabs button{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:4px 2px;font-size:14px;border-radius:19px}
+ .lvtabs button:first-child{font-size:16px}
+ .hbar .lbl{display:none}
+}
+@media (max-width:480px){.tabs button{font-size:12.5px;min-height:62px}.tabs svg{width:28px;height:28px}.pane .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .nm{font-size:14.5px}.act{min-height:80px;padding:12px 14px}.act b{font-size:18px}.act i{width:48px;height:48px}}
 .card.new svg{width:40px;height:40px}
 .empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--soft);background:var(--paper);border:1px dashed var(--line2);border-radius:24px}
 .empty .btn{margin-top:16px}
@@ -339,12 +392,12 @@ label.lb{font-weight:800;display:block;margin:14px 0 6px}
   <div class="logo" id="toIntro" role="button" tabindex="0" data-i18n-aria="aboutApp"><img src="icons/icon-192.png" alt=""><b data-i18n-html="logoHTML"></b></div>
   <div class="acts">
    <button class="btn" id="mvBtn" data-i18n-title="moveShelf" data-i18n-aria="moveShelf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="14" rx="2"/><rect x="14" y="3" width="8" height="12" rx="2"/><path d="M11 12h5M14 10l2 2-2 2"/></svg><span class="lbl" data-i18n="moveShort"></span></button>
-   <button class="btn sun" id="upBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="lbl" data-i18n="upload"></span></button>
-   <button class="btn main" id="aiBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span class="lbl" data-i18n="askClaude"></span></button>
   </div>
  </header>
- <div class="wrapw" id="homeBody"></div>
- <p class="wrapw note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span id="saveNote" data-i18n="saveNote"></span></p>
+ <div hidden><button id="upBtn"></button><button id="aiBtn"></button></div>
+ <div class="wrapw lib" id="lib"><nav class="side" id="side" data-i18n-aria="booksAria"></nav><div class="pane"><div id="homeBody"></div>
+ <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span id="saveNote" data-i18n="saveNote"></span></p></div></div>
+ <nav class="tabs" id="tabs" data-i18n-aria="tabsAria"></nav>
  <input type="file" id="file" accept="image/*" hidden>
 </main>
 
@@ -492,7 +545,7 @@ const STR = {
   appName: 'Crayon Castle', logoHTML: '<span>Crayon</span> Castle', docTitle: 'Crayon Castle · Colouring for little artists',
   heroTitle: 'A magical colouring castle for <em>little artists</em>',
   heroLead: () => `${PAGES.length} original colouring pages in five colouring books, three levels for every age, and real art tools that make every picture sparkle.`,
-  startShort: 'Start colouring', startBig: 'Start colouring', seeInside: 'See what’s inside', version: 'Version 2.3 · December 2026',
+  startShort: 'Start colouring', startBig: 'Start colouring', seeInside: 'See what’s inside', version: 'Version 3.0 · December 2026',
   fine1: 'iPad, iPhone and computer', fine2: 'Apple Pencil ready', fine3: 'Saves by itself',
   tagBefore: 'Line art', tagAfter: 'Coloured in Crayon Castle',
   booksTitle: 'Five colouring books', booksLead: 'Every book has easy, medium and hard pages, so children can grow with it.',
@@ -553,6 +606,9 @@ const STR = {
   mvKept: n => n ? ` ${n} ${n === 1 ? 'picture was' : 'pictures were'} left as ${n === 1 ? 'it is' : 'they are'}, because this device already has newer colouring.` : '',
   lvEasy: 'Easy', lvMedium: 'Medium', lvHard: 'Hard', lvEasyD: 'Big shapes', lvMediumD: 'More to colour', lvHardD: 'Lots of tiny details',
   cat_unicorns: 'Unicorns', cat_princesses: 'Princesses', cat_desserts: 'Desserts & sweets', cat_space: 'Stars & space', cat_animals: 'Animals',
+  tab_books: 'Books', tab_progress: 'Keep colouring', tab_mine: 'My pictures', tabsAria: 'Sections', booksAria: 'Colouring books',
+  lvAll: 'All', seeBook: 'See all', progressHint: 'Tap a picture to keep going. Tap ✕ to take it out.', mineAll: 'Everything',
+  uploadD: 'Turn a photo or drawing into a page', askClaudeD: 'Say an idea and Claude draws it', emptyMine: 'Your own pictures will live here.',
   cat_progress: 'Keep colouring', cat_claude: 'Made by Claude', cat_uploads: 'My uploads',
   t_fill: 'Fill', t_marker: 'Marker', t_crayon: 'Crayon', t_paint: 'Paint', t_glitter: 'Glitter', t_rainbow: 'Rainbow', t_spray: 'Spray', t_stamp: 'Stamps', t_eraser: 'Eraser', t_hand: 'Move',
   f_solid: 'Plain', f_ombre: 'Ombré', f_rainbow: 'Rainbow', f_sparkle: 'Sparkly', f_dots: 'Polka dots',
@@ -619,83 +675,96 @@ const dbAll = s => tx(s, 'readonly', o => o.getAll()).catch(() => []);
 const dbPut = (s, v) => tx(s, 'readwrite', o => o.put(v));
 const dbDel = (s, k) => tx(s, 'readwrite', o => o.delete(k)).catch(() => {});
 
-// ---------- library: pick a book (category), then how tricky (level), then a page ----------
+// ---------- library: like ClassNest's notes library. Tabs along the bottom, a list of books down the side, one grid of pictures ----------
 const CATS = [['unicorns', '#ffd9ea'], ['princesses', '#eadfff'], ['desserts', '#ffe6cc'], ['space', '#d9e8ff'], ['animals', '#d6f3dc']];
-const SHELVES = [['progress', '#fff0b8'], ['claude', '#ffe1ee'], ['uploads', '#dcf5ec']];
 const LEVELS = [['easy', 1], ['medium', 2], ['hard', 3]];
-const CATKEYS = new Set([...CATS, ...SHELVES].map(c => c[0]));
 const catName = k => t('cat_' + k);
 const LVL = Object.fromEntries(LEVELS.map(l => [l[0], l]));
-const lvName = l => t('lv' + l[0].toUpperCase() + l.slice(1)), lvDesc = l => t('lv' + l[0].toUpperCase() + l.slice(1) + 'D');
-const hasLevels = c => !!c && c !== 'progress' && c !== 'uploads';
-let view = { cat: null, lvl: null };
-try { const v = JSON.parse(LS.get('view', '{}')) || {}; if (CATKEYS.has(v.cat)) view.cat = v.cat; if (hasLevels(view.cat) && LVL[v.lvl]) view.lvl = v.lvl; } catch (e) {}
+const CATSET = new Set(CATS.map(c => c[0]));
+const lvName = l => t('lv' + l[0].toUpperCase() + l.slice(1));
+const TABS = ['books', 'progress', 'mine'], MINE = ['all', 'uploads', 'claude'];
+let view = { tab: 'books', cat: null, lvl: null, mine: 'all' };
+try { const v = JSON.parse(LS.get('view2', '{}')) || {}; if (TABS.includes(v.tab)) view.tab = v.tab; if (CATSET.has(v.cat)) view.cat = v.cat; if (LVL[v.lvl]) view.lvl = v.lvl; if (MINE.includes(v.mine)) view.mine = v.mine; } catch (e) {}
 let custom = [], art = new Map(), sample = null, downloads = null;
 const lvlOf = it => LVL[it.lvl] ? it.lvl : 'easy';
 const allItems = () => [...PAGES, ...custom];
 const findItem = id => PAGES.find(p => p.id === id) || custom.find(c => c.id === id);
 const thumbOf = it => art.get(it.id)?.thumb || (it.kind === 'png' ? it.thumb : svgURL(it.svg));
 const startedItems = () => allItems().filter(i => art.has(i.id)).sort((a, b) => art.get(b.id).updated - art.get(a.id).updated);
-const itemsFor = (c, l) => c === 'progress' ? startedItems() : allItems().filter(i => i.cat === c && (!l || !hasLevels(c) || lvlOf(i) === l));
+const mineItems = k => custom.filter(c => k === 'all' || c.cat === k);
+const showClaude = () => !!sample || custom.some(c => c.cat === 'claude');
 const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const STAR = on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z" fill="${on ? '#ffcf3f' : '#efe7fa'}" stroke="${on ? '#2e1a47' : '#ddd0f0'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const stars = n => [1, 2, 3].map(i => STAR(i <= n)).join('');
 const MOVEIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="14" rx="2"/><rect x="14" y="3" width="8" height="12" rx="2"/><path d="M11 12h5M14 10l2 2-2 2"/></svg>';
 const SHELFIC = {
+  books: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg>',
   progress: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>',
   claude: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
-  uploads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>'
+  uploads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
+  all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>'
 };
-function go(c, l) {
-  view = { cat: c || null, lvl: hasLevels(c) && LVL[l] ? l : null };
-  LS.set('view', JSON.stringify(view)); renderHome(); window.scrollTo(0, 0);
+SHELFIC.mine = SHELFIC.uploads;
+function setView(patch, keepScroll) {
+  view = { ...view, ...patch };
+  LS.set('view2', JSON.stringify(view)); renderHome(); if (!keepScroll) window.scrollTo(0, 0);
 }
 function cardHTML(i) {
-  const n = nameOf(i);
-  return `<button class="card" data-id="${esc(i.id)}"><img src="${esc(thumbOf(i))}" alt="" loading="lazy">${art.has(i.id) ? `<span class="tag">${esc(t('started'))}</span>` : ''}<span class="nm">${esc(n)}</span>${view.cat === 'progress' ? `<span class="x" role="button" aria-label="${esc(t('unstartAria', n))}" data-unstart="${esc(i.id)}">${X}</span>` : i.custom ? `<span class="x" role="button" aria-label="${esc(t('removeAria', n))}" data-del="${esc(i.id)}">${X}</span>` : ''}</button>`;
+  const n = nameOf(i), lv = i.cat === 'claude' && LVL[i.lvl] ? `<span class="lvs" aria-label="${esc(lvName(i.lvl))}">${stars(LVL[i.lvl][1])}</span>` : '';
+  const x = view.tab === 'progress' ? `<span class="x" role="button" aria-label="${esc(t('unstartAria', n))}" data-unstart="${esc(i.id)}">${X}</span>`
+    : view.tab === 'mine' && i.custom ? `<span class="x" role="button" aria-label="${esc(t('removeAria', n))}" data-del="${esc(i.id)}">${X}</span>` : '';
+  return `<button class="card" data-id="${esc(i.id)}"><img src="${esc(thumbOf(i))}" alt="" loading="lazy">${art.has(i.id) && view.tab !== 'progress' ? `<span class="tag">${esc(t('started'))}</span>` : ''}<span class="nm">${esc(n)}</span>${lv}${x}</button>`;
+}
+const sideBtn = (attr, on, ic, label, cnt, col) => `<button class="sb" ${attr} aria-pressed="${on}" style="--c:${col}"><i>${ic}</i><span>${esc(label)}</span>${cnt != null ? `<small>${cnt}</small>` : ''}</button>`;
+function renderTabs() {
+  const n = startedItems().length;
+  $('#tabs').innerHTML = TABS.map(k => `<button data-tab="${k}" aria-current="${view.tab === k}"><i>${SHELFIC[k]}${k === 'progress' && n ? `<b>${n}</b>` : ''}</i><span>${esc(t('tab_' + k))}</span></button>`).join('');
 }
 function renderHome() {
-  const { cat, lvl } = view; let h = '';
-  if (!cat) {
-    h = `<h2 class="hh">${esc(t('whichBook'))}</h2><p class="hs">${esc(t('whichBookSub'))}</p><div class="books">` + CATS.map(([k, c]) => {
+  renderTabs();
+  const { tab, cat, lvl } = view; let side = '', h = '';
+  if (tab === 'books') {
+    side = sideBtn('data-cat=""', !cat, SHELFIC.all, t('allBooks'), PAGES.length, '#fff0b8') + CATS.map(([k, c]) => {
       const its = PAGES.filter(p => p.cat === k), tp = its.find(p => p.lvl === 'easy') || its[0];
-      return `<button class="book" data-go="${k}" style="--c:${c}">${tp ? `<img src="${esc(tp.thumb)}" alt="" loading="lazy">` : ''}<span class="bn">${esc(catName(k))}</span><span class="bc">${esc(t('pictures', its.length))}<span class="dots"><i></i><i></i><i></i></span></span></button>`;
-    }).join('') + '</div><div class="shelves">' + SHELVES.filter(([k]) => k !== 'claude' || sample || custom.some(c => c.cat === 'claude')).map(([k, c]) => {
-      const cnt = k === 'progress' ? startedItems().length : custom.filter(x => x.cat === k).length;
-      return `<button class="shelf" data-go="${k}" style="--c:${c}"><i>${SHELFIC[k]}</i><span>${esc(catName(k))}</span>${cnt ? `<b>${cnt}</b>` : ''}</button>`;
-    }).join('') + `<button class="shelf move" data-act="move"><i>${MOVEIC}</i><span>${esc(t('moveShelf'))}</span></button></div>`;
-  } else if (hasLevels(cat) && !lvl) {
-    h = `<div class="crumbs"><button data-go="">${BACK}${esc(t('allBooks'))}</button></div><h2 class="hh">${esc(t('howTricky', catName(cat)))}</h2><p class="hs">${esc(t('howTrickySub'))}</p><div class="levels">` + LEVELS.map(([k, s]) => {
-      const its = itemsFor(cat, k), tp = its[0];
-      return `<button class="lvcard" data-lvl="${k}">${tp ? `<img src="${esc(thumbOf(tp))}" alt="" loading="lazy">` : `<span class="noimg">${cat === 'claude' ? esc(t('nothingYet')) : ''}</span>`}<span class="stars">${stars(s)}</span><span class="bn">${esc(lvName(k))}</span><span class="bd">${esc(lvDesc(k))} · ${esc(t('pictures', its.length))}</span></button>`;
-    }).join('') + '</div>';
-    if (cat === 'claude' && sample) h += `<div class="row" style="justify-content:flex-start"><button class="btn main" data-act="ai">${SHELFIC.claude}${esc(t('askClaude'))}</button></div>`;
+      return sideBtn(`data-cat="${k}"`, cat === k, tp ? `<img src="${esc(tp.thumb)}" alt="">` : '', catName(k), its.length, c);
+    }).join('');
+    const books = cat ? CATS.filter(c => c[0] === cat) : CATS;
+    const shown = PAGES.filter(p => (!cat || p.cat === cat) && (!lvl || p.lvl === lvl));
+    h = `<div class="phead"><h2>${esc(cat ? catName(cat) : t('allBooks'))}</h2><span class="cnt">${esc(t('pictures', shown.length))}</span></div>`;
+    h += `<div class="lvtabs" role="group" aria-label="${esc(t('howTrickyAria'))}"><button data-lv="" aria-pressed="${!lvl}">${esc(t('lvAll'))}</button>` + LEVELS.map(([k, s]) => `<button data-lv="${k}" aria-pressed="${lvl === k}"><span class="st">${stars(s)}</span>${esc(lvName(k))}</button>`).join('') + '</div>';
+    for (const [k] of books) {
+      const its = shown.filter(p => p.cat === k); if (!its.length) continue;
+      if (!cat) h += `<div class="bsec"><h3>${esc(catName(k))}</h3><button class="more" data-cat="${k}">${esc(t('seeBook'))}</button></div>`;
+      h += `<section class="grid">${its.map(cardHTML).join('')}</section>`;
+    }
+  } else if (tab === 'progress') {
+    const its = startedItems();
+    h = `<div class="phead"><h2>${esc(t('cat_progress'))}</h2><span class="cnt">${esc(t('pictures', its.length))}</span></div>`;
+    h += its.length ? `<p class="hs">${esc(t('progressHint'))}</p><section class="grid">${its.map(cardHTML).join('')}</section>`
+      : `<div class="empty">${SHELFIC.progress}<div>${esc(t('emptyProgress'))}</div><button class="btn main" data-tab="books">${esc(t('choosePic'))}</button></div>`;
   } else {
-    const items = itemsFor(cat, lvl);
-    h = `<div class="crumbs"><button data-go="">${BACK}${esc(t('allBooks'))}</button>${lvl ? `<span class="sep">/</span><button data-go="${cat}">${esc(catName(cat))}</button>` : ''}</div>`;
-    h += `<h2 class="hh">${esc(catName(cat))}</h2>`;
-    if (lvl) h += '<div class="lvtabs" role="group" aria-label="' + esc(t('howTrickyAria')) + '">' + LEVELS.map(([k]) => `<button data-lvl="${k}" aria-pressed="${k === lvl}">${esc(lvName(k))}</button>`).join('') + '</div>';
-    else h += '<p class="hs"></p>';
-    let g = items.map(cardHTML).join('');
-    if (!items.length) {
-      const msg = { progress: [t('emptyProgress'), `<button class="btn main" data-go="">${esc(t('choosePic'))}</button>`], claude: [t('emptyClaude', lvl ? lvName(lvl) : ''), sample ? `<button class="btn main" data-act="ai">${esc(t('askClaude'))}</button>` : ''], uploads: [t('emptyUploads'), `<button class="btn sun" data-act="up">${esc(t('upload'))}</button>`] }[cat] || [t('emptyAny'), ''];
-      g = `<div class="empty"><div>${esc(msg[0])}</div>${msg[1]}</div>`;
-    } else if (cat === 'claude' && sample) g += `<button class="card new" data-act="ai">${SHELFIC.claude}<span class="nm">${esc(t('drawAnother'))}</span></button>`;
-    else if (cat === 'uploads') g += `<button class="card new" data-act="up">${PLUS}<span class="nm">${esc(t('upload'))}</span></button>`;
-    h += `<section class="grid">${g}</section>`;
+    const m = view.mine === 'claude' && !showClaude() ? 'all' : view.mine;
+    side = sideBtn('data-mine="all"', m === 'all', SHELFIC.all, t('mineAll'), custom.length, '#fff0b8') + sideBtn('data-mine="uploads"', m === 'uploads', SHELFIC.uploads, t('cat_uploads'), mineItems('uploads').length, '#dcf5ec')
+      + (showClaude() ? sideBtn('data-mine="claude"', m === 'claude', SHELFIC.claude, t('cat_claude'), mineItems('claude').length, '#ffe1ee') : '');
+    const its = mineItems(m);
+    h = `<div class="phead"><h2>${esc(m === 'all' ? t('tab_mine') : catName(m))}</h2><span class="cnt">${esc(t('pictures', its.length))}</span></div>`;
+    h += `<div class="acts2">${m !== 'claude' ? `<button class="act sun" data-act="up"><i>${SHELFIC.uploads}</i><b>${esc(t('upload'))}</b><span>${esc(t('uploadD'))}</span></button>` : ''}${sample && m !== 'uploads' ? `<button class="act pink" data-act="ai"><i>${SHELFIC.claude}</i><b>${esc(t('askClaude'))}</b><span>${esc(t('askClaudeD'))}</span></button>` : ''}</div>`;
+    h += its.length ? `<section class="grid">${its.map(cardHTML).join('')}</section>` : `<div class="empty small"><div>${esc(m === 'claude' ? t('emptyClaude', '') : m === 'uploads' ? t('emptyUploads') : t('emptyMine'))}</div></div>`;
   }
+  $('#side').innerHTML = side; $('#lib').classList.toggle('noside', !side);
   $('#homeBody').innerHTML = h;
 }
-$('#homeBody').addEventListener('click', e => {
-  const del = e.target.closest('[data-del]');
+$('#home').addEventListener('click', e => {
   const un = e.target.closest('[data-unstart]');
   if (un) { e.stopPropagation(); const it = findItem(un.dataset.unstart); if (it) ask(t('unstartQ'), t('unstartP', nameOf(it)), () => unstart(it)); return; }
+  const del = e.target.closest('[data-del]');
   if (del) { e.stopPropagation(); const it = findItem(del.dataset.del); ask(t('removeQ'), t('removeP', nameOf(it)), async () => { await cloudDelete(it); await dbDel('custom', it.id); await dbDel('art', it.id); custom = custom.filter(c => c.id !== it.id); art.delete(it.id); renderHome(); }); return; }
   const a = e.target.closest('[data-act]'); if (a) { a.dataset.act === 'ai' ? openAI() : a.dataset.act === 'move' ? openMove() : $('#file').click(); return; }
-  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
-  const l = e.target.closest('[data-lvl]'); if (l) { go(view.cat, l.dataset.lvl); return; }
+  const tb = e.target.closest('[data-tab]'); if (tb) { setView({ tab: tb.dataset.tab }); return; }
+  const c1 = e.target.closest('[data-cat]'); if (c1) { setView({ cat: c1.dataset.cat || null }); return; }
+  const l = e.target.closest('[data-lv]'); if (l) { setView({ lvl: l.dataset.lv || null }, true); return; }
+  const m = e.target.closest('[data-mine]'); if (m) { setView({ mine: m.dataset.mine }); return; }
   const c = e.target.closest('.card[data-id]'); if (c) openStudio(findItem(c.dataset.id));
 });
 
@@ -1473,7 +1542,7 @@ $('#upGo').onclick = async () => {
   const t = document.createElement('canvas'), s = 300 / Math.max(upOut.width, upOut.height); t.width = upOut.width * s; t.height = upOut.height * s; t.getContext('2d').drawImage(upOut, 0, 0, t.width, t.height);
   const it = { id: 'up-' + Date.now(), cat: 'uploads', name: $('#upName').value.trim() || t('myPicture'), kind: 'png', buf: await toBytes(blob), thumb: t.toDataURL('image/jpeg', .85), created: Date.now() };
   try { await dbPut('custom', it); } catch (e) {}
-  custom.unshift({ ...it, custom: true }); show('#upDlg', false); view = { cat: 'uploads', lvl: null }; LS.set('view', JSON.stringify(view)); openStudio(custom[0]); cloudSavePic(custom[0], blob);
+  custom.unshift({ ...it, custom: true }); show('#upDlg', false); view = { ...view, tab: 'mine', mine: 'uploads' }; LS.set('view2', JSON.stringify(view)); openStudio(custom[0]); cloudSavePic(custom[0], blob);
 };
 
 // ---------- Claude picture maker ----------
@@ -1483,7 +1552,7 @@ let aiAbort = null, aiSvg = null;
 let aiLvl = 'easy';
 function setAiLvl(l) { aiLvl = LVL[l] ? l : 'easy'; for (const b of document.querySelectorAll('#aiLvls button')) b.setAttribute('aria-pressed', b.dataset.l === aiLvl); }
 $('#aiLvls').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) setAiLvl(b.dataset.l); });
-function openAI() { aiSvg = null; $('#aiOut').innerHTML = ''; aiRowIdle(); setAiLvl(view.cat && view.lvl ? view.lvl : aiLvl); show('#aiDlg', true); $('#aiIdea').focus(); }
+function openAI() { aiSvg = null; $('#aiOut').innerHTML = ''; aiRowIdle(); setAiLvl(view.tab === 'books' && view.lvl ? view.lvl : aiLvl); show('#aiDlg', true); $('#aiIdea').focus(); }
 function aiRowIdle() { $('#aiRow').innerHTML = `<button class="btn" data-close>${esc(t('close'))}</button><button class="btn main" id="aiGo">${esc(t('drawIt'))}</button>`; $('#aiGo').onclick = aiDraw; }
 $('#aiBtn').onclick = openAI;
 $('#aiIdea').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aiDraw(); } });
@@ -1567,7 +1636,7 @@ ${LEVELRULES}
       const it = { id: 'ai-' + Date.now(), cat: 'claude', lvl: lv, name: idea.slice(0, 40), kind: 'svg', svg: aiSvg, created: Date.now() };
       try { await dbPut('custom', it); } catch (e) {}
       custom.unshift({ ...it, custom: true }); show('#aiDlg', false);
-      view = { cat: 'claude', lvl: lv }; LS.set('view', JSON.stringify(view));
+      view = { ...view, tab: 'mine', mine: 'claude' }; LS.set('view2', JSON.stringify(view));
       openStudio(custom[0]); cloudSavePic(custom[0]);
     };
   } catch (e) {
