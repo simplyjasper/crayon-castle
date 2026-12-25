@@ -492,7 +492,7 @@ const STR = {
   appName: 'Crayon Castle', logoHTML: '<span>Crayon</span> Castle', docTitle: 'Crayon Castle · Colouring for little artists',
   heroTitle: 'A magical colouring castle for <em>little artists</em>',
   heroLead: () => `${PAGES.length} original colouring pages in five colouring books, three levels for every age, and real art tools that make every picture sparkle.`,
-  startShort: 'Start colouring', startBig: 'Start colouring', seeInside: 'See what’s inside', version: 'Version 2.2 · December 2026',
+  startShort: 'Start colouring', startBig: 'Start colouring', seeInside: 'See what’s inside', version: 'Version 2.3 · December 2026',
   fine1: 'iPad, iPhone and computer', fine2: 'Apple Pencil ready', fine3: 'Saves by itself',
   tagBefore: 'Line art', tagAfter: 'Coloured in Crayon Castle',
   booksTitle: 'Five colouring books', booksLead: 'Every book has easy, medium and hard pages, so children can grow with it.',
@@ -519,6 +519,7 @@ const STR = {
   emptyClaude: l => `Claude hasn't drawn any ${l ? l.toLowerCase() + ' ' : ''}pictures for you yet.`,
   emptyUploads: 'Upload a drawing or photo to turn it into a colouring page.', emptyAny: 'No pictures here yet.',
   removeQ: 'Remove this picture?', removeP: n => `“${n}” and its colouring will be removed.`, removeAll: n => `“${n}” and its colouring will be removed from all your devices.`, removeAria: n => 'Remove ' + n,
+  unstartQ: 'Take this out of Keep colouring?', unstartP: n => `The colours on “${n}” will be wiped, on all your devices. The page stays in its book, ready to colour again.`, unstartAria: n => 'Take ' + n + ' out of Keep colouring',
   saveNote: 'Your colouring saves by itself on this device.', saveNoteCloud: 'Your colouring saves to your Claude account, so you can keep going on your iPad, iPhone or computer.', saveNoteOff: 'Saving is switched off in this browser, so finish a picture before closing.',
   backToPics: 'Back to pictures', modeAria: 'Colouring mode', inLines: 'Stay in lines', inLinesS: 'In lines', anywhere: 'Colour anywhere', anywhereS: 'Anywhere',
   undo: 'Undo', redo: 'Redo', inputAria: 'What colours', finger: 'Finger', pencil: 'Pencil',
@@ -653,7 +654,7 @@ function go(c, l) {
 }
 function cardHTML(i) {
   const n = nameOf(i);
-  return `<button class="card" data-id="${esc(i.id)}"><img src="${esc(thumbOf(i))}" alt="" loading="lazy">${art.has(i.id) ? `<span class="tag">${esc(t('started'))}</span>` : ''}<span class="nm">${esc(n)}</span>${i.custom ? `<span class="x" role="button" aria-label="${esc(t('removeAria', n))}" data-del="${esc(i.id)}">${X}</span>` : ''}</button>`;
+  return `<button class="card" data-id="${esc(i.id)}"><img src="${esc(thumbOf(i))}" alt="" loading="lazy">${art.has(i.id) ? `<span class="tag">${esc(t('started'))}</span>` : ''}<span class="nm">${esc(n)}</span>${view.cat === 'progress' ? `<span class="x" role="button" aria-label="${esc(t('unstartAria', n))}" data-unstart="${esc(i.id)}">${X}</span>` : i.custom ? `<span class="x" role="button" aria-label="${esc(t('removeAria', n))}" data-del="${esc(i.id)}">${X}</span>` : ''}</button>`;
 }
 function renderHome() {
   const { cat, lvl } = view; let h = '';
@@ -689,6 +690,8 @@ function renderHome() {
 }
 $('#homeBody').addEventListener('click', e => {
   const del = e.target.closest('[data-del]');
+  const un = e.target.closest('[data-unstart]');
+  if (un) { e.stopPropagation(); const it = findItem(un.dataset.unstart); if (it) ask(t('unstartQ'), t('unstartP', nameOf(it)), () => unstart(it)); return; }
   if (del) { e.stopPropagation(); const it = findItem(del.dataset.del); ask(t('removeQ'), t('removeP', nameOf(it)), async () => { await cloudDelete(it); await dbDel('custom', it.id); await dbDel('art', it.id); custom = custom.filter(c => c.id !== it.id); art.delete(it.id); renderHome(); }); return; }
   const a = e.target.closest('[data-act]'); if (a) { a.dataset.act === 'ai' ? openAI() : a.dataset.act === 'move' ? openMove() : $('#file').click(); return; }
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
@@ -782,7 +785,10 @@ async function doPull() {
     const snap = await timeout(cloud.col.get(), 12000);
     for (const d of snap.docs) {
       const v = d.data(); if (!v) continue;
-      if (v.t === 'art' && typeof v.pic === 'string') {
+      if (v.t === 'art' && typeof v.pic === 'string' && v.removed) {
+        const loc = art.get(v.pic);
+        if (loc && (loc.updated || 0) <= (v.updated || 0)) { art.delete(v.pic); dbDel('art', v.pic); }
+      } else if (v.t === 'art' && typeof v.pic === 'string') {
         const loc = art.get(v.pic);
         if (!loc || (loc.updated || 0) <= (v.updated || 0)) art.set(v.pic, { id: v.pic, thumb: v.thumb, updated: v.updated, cloud: v });
         else loc.cloud = v;
@@ -882,6 +888,18 @@ async function cloudSavePic(it, blob) {
     if (it.kind === 'png') { const ver = String(it.created || Date.now()); rec.sn = await putFile('s-' + it.id, blob || new Blob([it.buf], { type: 'image/png' }), ver); rec.sv = ver; it.sv = ver; it.sn = rec.sn; if (it.asset) rec.asset = it.asset; }
     else { if (it.svg.length > 200000) return; rec.svg = it.svg; }
     await cloud.col.doc('pic-' + it.id).set(rec);
+  } catch (e) {}
+}
+// Take a picture out of Keep colouring: wipe its colours here, and leave a "removed" note in the cloud so other devices wipe theirs too.
+async function unstart(it) {
+  const a = art.get(it.id), now = Date.now();
+  cloudPending.delete(it.id); art.delete(it.id); await dbDel('art', it.id);
+  renderHome();
+  if (!cloud) return;
+  try {
+    delFile('p-' + it.id, 0, a && a.cloud && a.cloud.pn);
+    if (a && a.cloud && a.cloud.paint) cloud.assets.delete(a.cloud.paint).catch(() => {});
+    await cloud.col.doc('art-' + it.id).set({ t: 'art', pic: it.id, removed: true, updated: now });
   } catch (e) {}
 }
 async function cloudDelete(it) {
